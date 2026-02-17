@@ -1,0 +1,40 @@
+/**
+ * Redirect Checker - Cloudflare Workers Configuration
+ *
+ * An HTTP redirect chain analyzer for developers with API-first design.
+ * For configuration details: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "redirect-checker",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-02-12",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"observability": {
+		"enabled": true
+	},
+	// KV namespace for caching and sharing results (P1 feature)
+	// Run: wrangler kv:namespace create REDIRECT_CACHE
+	// "kv_namespaces": [
+	// 	{
+	// 		"binding": "CACHE",
+	// 		"id": "xxx"
+	// 	}
+	// ],
+	// Environment variables
+	"vars": {
+		"ENVIRONMENT": "development"
+	},
+	// Dev server configuration
+	"dev": {
+		"port": 8788
+	},
+	// Static assets - serve public/ directory
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS"
+	}
+}

@@ -1,0 +1,31 @@
+{
+	"name": "redirect-checker",
+	"version": "0.0.1",
+	"private": true,
+	"description": "HTTP redirect chain analyzer for developers - API-first design",
+	"scripts": {
+		"deploy": "wrangler deploy",
+		"dev": "wrangler dev",
+		"start": "wrangler dev",
+		"build": "echo 'No build step required for Workers'",
+		"test": "vitest",
+		"cf-typegen": "wrangler types"
+	},
+	"devDependencies": {
+		"@cloudflare/vitest-pool-workers": "^0.12.4",
+		"@cloudflare/workers-types": "^4.20260217.0",
+		"@types/node": "^25.2.3",
+		"typescript": "^5.5.2",
+		"vitest": "~3.2.0",
+		"wrangler": "^4.65.0"
+	},
+	"keywords": [
+		"redirect",
+		"http",
+		"webhook",
+		"developer-tools",
+		"cloudflare-workers"
+	],
+	"author": "Auto Company",
+	"license": "MIT"
+}
